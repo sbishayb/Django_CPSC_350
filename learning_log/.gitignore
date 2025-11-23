@@ -1,0 +1,12 @@
+# Python virtual environments
+11_env/
+.venv/
+*/11_env/
+
+# Python cache
+__pycache__/
+*/__pycache__/
+*.pyc
+
+# Environment/secret files
+.env
