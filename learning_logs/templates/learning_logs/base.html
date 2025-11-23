@@ -1,33 +1,78 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Learning Log</title>
-</head>
-<body>
-  <h1><a href="{% url 'learning_logs:index' %}">Learning Log</a></h1>
+  <head>
+    <meta charset="utf-8">
+    <title>Learning Log</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <p>
-    <a href="{% url 'learning_logs:index' %}">Home</a> -
-    <a href="{% url 'learning_logs:topics' %}">Topics</a> -
-    {% if user.is_authenticated %}
-      Hello, {{ user.username }}.
-    {% else %}
-      <a href="{% url 'accounts:register' %}">Register</a> -
-      <a href="{% url 'accounts:login' %}">Log in</a>
-    {% endif %}
-  </p>
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    >
+  </head>
 
-  <hr>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md navbar-light bg-light border-bottom mb-4">
+      <div class="container-fluid">
+        <!-- Brand -->
+        <a class="navbar-brand" href="{% url 'learning_logs:index' %}">
+          Learning Log
+        </a>
 
-  {% block content %}{% endblock content %}
+        <!-- Mobile toggle button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarMain" aria-controls="navbarMain"
+                aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-  {% if user.is_authenticated %}
-    <hr />
-    <form action="{% url 'accounts:logout' %}" method="post">
-      {% csrf_token %}
-      <button name="submit">Log out</button>
-    </form>
-  {% endif %}
-</body>
+        <!-- Navbar content -->
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <!-- Left side -->
+          <ul class="navbar-nav me-auto mb-2 mb-md-0">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'learning_logs:index' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'learning_logs:topics' %}">Topics</a>
+            </li>
+          </ul>
+
+          <!-- Right side (auth links) -->
+          <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+            {% if user.is_authenticated %}
+              <li class="nav-item d-flex align-items-center">
+                <span class="navbar-text me-2">
+                  Hello, {{ user.username }}.
+                </span>
+                <form action="{% url 'accounts:logout' %}" method="post" class="d-inline">
+                  {% csrf_token %}
+                  <button class="btn btn-outline-secondary btn-sm" type="submit">
+                    Log out
+                  </button>
+                </form>
+              </li>
+            {% else %}
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'accounts:login' %}">Log in</a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main page content -->
+    <main class="container">
+      {% block content %}{% endblock content %}
+    </main>
+
+    <!-- Bootstrap JS bundle (for navbar toggle) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
 </html>

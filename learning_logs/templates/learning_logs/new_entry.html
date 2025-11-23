@@ -1,10 +1,21 @@
 {% extends "learning_logs/base.html" %}
+
 {% block content %}
-  <p><a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a></p>
-  <p>Add a new entry:</p>
-  <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
+  <p class="mb-2">
+    <a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a>
+  </p>
+
+  <h2 class="mb-3">Add a new entry</h2>
+
+  <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post" class="col-md-8">
     {% csrf_token %}
-    {{ form.as_div }}
-    <button name="submit">Add entry</button>
+
+    <div class="mb-3">
+      {{ form.as_div }}
+    </div>
+
+    <button class="btn btn-primary" type="submit">
+      Add entry
+    </button>
   </form>
 {% endblock content %}
